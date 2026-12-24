@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarangini Packaging — A company's story | FileSure take-home</title>
+<meta name="description" content="Nine years of a made-up company's filings, turned into a one-minute story — including the problems hidden in the data and how they were handled.">
+<style>
+:root{
+  --ink:#192839; --ink2:#393939; --muted:#5f6b76; --bg:#faf8f6; --card:#fff;
+  --line:#e7e0e4; --accent:#a860b9; --accent-dark:#7c3f8c; --accent-soft:#f6ecf8;
+  --teal:#0e7c6b; --red:#b3261e; --amber:#8a5a00; --amber-bg:#fff6e0;
+  --radius:16px; --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:20}
+.skip:focus{left:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(250,248,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding:6px 0}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.logo span{color:var(--accent-dark)}
+.tag{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .65rem;background:#fff}
+nav{margin-left:auto;display:flex;gap:16px;font-size:.92rem}
+nav a{color:var(--ink2);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent-dark)}
+.hero{padding:52px 0 8px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--accent-dark);margin:0 0 10px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
+.sub{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--ink2);max-width:44em;margin:0 0 8px}
+.meta{color:var(--muted);font-size:.95rem;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font-size:clamp(1.35rem,3.4vw,1.9rem);letter-spacing:-.02em;line-height:1.15}
+.stat span{color:var(--muted);font-size:.88rem}
+.stat .up{color:var(--teal);font-weight:700}
+section{padding:38px 0 6px}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--ink2);max-width:46em;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--ink2);margin-bottom:8px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sw.rev{background:var(--accent)} .sw.pro{background:var(--teal)} .sw.loss{background:var(--red)}
+.sw.inf{background:repeating-linear-gradient(45deg,var(--accent) 0 3px,#e3c8ea 3px 6px)}
+.sw.gap{background:repeating-linear-gradient(45deg,#fff 0 4px,#d8d2d6 4px 5px);border:1px solid #c9c0c7}
+svg{width:100%;height:auto;display:block}
+.note{font-size:.92rem;color:var(--muted)}
+.callout{background:var(--amber-bg);border:1px solid #ecd9a0;border-radius:var(--radius);padding:18px 20px;margin-top:16px}
+.callout strong{color:var(--amber)}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 22px 44px}
+.timeline li:before{content:"";position:absolute;left:4px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.timeline li.warn:before{border-color:var(--amber)}
+.timeline li.bad:before{border-color:var(--red)}
+.timeline li.gapli:before{border-color:#9aa3ab;background:repeating-linear-gradient(45deg,#fff 0 3px,#d8d2d6 3px 6px)}
+.year{font-weight:800;font-size:1.12rem}
+.figures{font-weight:700}
+.margin{color:var(--muted);font-weight:600}
+.delta{font-size:.9rem;font-weight:700;border-radius:999px;padding:.08rem .6rem;white-space:nowrap}
+.delta.up{background:#e6f4f1;color:var(--teal)} .delta.down{background:#fdecea;color:var(--red)} .delta.flat{background:#eef1f3;color:var(--muted)}
+.timeline p{margin:.25rem 0 0;color:var(--ink2);max-width:46em}
+.problems{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.problem{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:18px}
+.problem h3{margin:0 0 6px;font-size:1.05rem}
+.problem p{margin:.3rem 0;color:var(--ink2);font-size:.95rem}
+.problem .handled{background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+s{color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+caption{text-align:left;padding:16px 18px 4px;font-weight:700}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:.05rem .55rem;background:var(--amber-bg);color:var(--amber);white-space:nowrap}
+.flag.ok{background:#e6f4f1;color:var(--teal)} .flag.info{background:var(--accent-soft);color:var(--accent-dark)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.92rem}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .problems{grid-template-columns:1fr}
+  nav{display:none}
+  .hero{padding-top:34px}
+  .card{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header{display:none}body{background:#fff}section{padding:18px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">File<span>Sure</span></a>
+    <span class="tag">A company's story · take-home</span>
+    <nav aria-label="Page sections">
+      <a href="#chart">Chart</a><a href="#story">Year by year</a><a href="#problems">Data problems</a><a href="#filings">All filings</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Packaging · Incorporated 11 July 2016</p>
+    <h1>Tarangini Packaging<br>Private Limited</h1>
+    <p class="sub">Started in 2016 with ₹1 lakh of capital and two directors. Nine years later it reports <strong>₹11.25 crore</strong> of revenue and <strong>₹1.02 crore</strong> of profit — but the road there includes a loss-making dip, a missing year, a revised filing, and one year whose numbers almost certainly carry the wrong unit. This page tells that story honestly, problems included.</p>
+    <p class="meta">Founding directors: Meera Joshi and Arvind Rao · All figures below are normalised to ₹ lakh unless stated · This company and every figure are made up.</p>
+
+    <div class="stats" aria-label="Key figures">
+      <div class="stat"><b>₹11.25 cr</b><span>Revenue, 2024–25 (₹1,124.6 lakh)</span></div>
+      <div class="stat"><b>₹1.02 cr</b><span>Profit, 2024–25 · 9.1% margin</span></div>
+      <div class="stat"><b>61×</b><span>Revenue vs first year (₹18.4 lakh, 2016–17)</span></div>
+      <div class="stat"><b>7</b><span>Data problems found &amp; flagged below</span></div>
+    </div>
+  </div>
+
+  <section id="chart" aria-labelledby="chart-h">
+    <h2 id="chart-h">Revenue and profit, year by year</h2>
+    <p class="lede">Every filing used a different unit at some point — rupees, then lakhs, then crores. Everything here is converted to <strong>₹ lakh</strong> so years can be compared. Two things need your eye: <strong>2020–21 has no filing at all</strong> (shown as a gap, not guessed), and <strong>2023–24 is hatched</strong> because its filed unit looks wrong — see the note under the chart.</p>
+    <div class="card">
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw rev"></i>Revenue</span>
+        <span><i class="sw pro"></i>Profit</span>
+        <span><i class="sw loss"></i>Loss</span>
+        <span><i class="sw inf"></i>2023–24 inferred (unit likely wrong)</span>
+        <span><i class="sw gap"></i>No filing</span>
+      </div>
+      <svg viewBox="0 0 960 470" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Bar chart of Tarangini Packaging revenue and profit, 2016-17 to 2024-25, in lakh rupees</title>
+        <desc id="svg-desc">Revenue grows from 18.4 lakh in 2016-17 to 1,124.6 lakh in 2024-25, dipping in 2019-20. 2020-21 is missing with no bar. 2023-24 is shown hatched at an inferred 891 lakh because the filing labels 8.91 as lakhs, which is inconsistent with neighbouring years. Profit is negative in 2016-17 and 2019-20 and positive otherwise, reaching 102.3 lakh in 2024-25. Exact values are in the table below the chart.</desc>
+        <defs>
+          <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="7" height="7" fill="#e3c8ea"/><rect width="3.5" height="7" fill="#a860b9"/>
+          </pattern>
+          <pattern id="hatchTeal" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="7" height="7" fill="#bfe3dc"/><rect width="3.5" height="7" fill="#0e7c6b"/>
+          </pattern>
+          <pattern id="gapHatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#ffffff"/><rect width="1.6" height="8" fill="#d8d2d6"/>
+          </pattern>
+        </defs>
+        <!-- gridlines: plot x 70..940, baseline y=390, scale 0.29 px per lakh, max 1200 -->
+        <g font-size="13" fill="#5f6b76">
+          <line x1="70" y1="42" x2="940" y2="42" stroke="#eee5ec"/><text x="62" y="47" text-anchor="end">1,200</text>
+          <line x1="70" y1="129" x2="940" y2="129" stroke="#eee5ec"/><text x="62" y="134" text-anchor="end">900</text>
+          <line x1="70" y1="216" x2="940" y2="216" stroke="#eee5ec"/><text x="62" y="221" text-anchor="end">600</text>
+          <line x1="70" y1="303" x2="940" y2="303" stroke="#eee5ec"/><text x="62" y="308" text-anchor="end">300</text>
+          <text x="62" y="395" text-anchor="end">0</text>
+          <text x="70" y="24" font-weight="700" fill="#393939">₹ lakh</text>
+        </g>
+        <line x1="70" y1="390" x2="940" y2="390" stroke="#c9c0c7" stroke-width="1.5"/>
+        <!-- slots: 9 slots, slot width 96.6, first centre 118 -->
+        <g font-size="13.5" fill="#192839" text-anchor="middle">
+          <!-- 2016-17 rev18.4 h5 y385, loss3.1 h1 y390 -->
+          <rect x="84" y="385" width="30" height="5" rx="2" fill="#a860b9"><title>2016–17 revenue ₹18.4 lakh</title></rect>
+          <rect x="118" y="390" width="30" height="1" fill="#b3261e"><title>2016–17 loss ₹3.1 lakh</title></rect>
+          <text x="99" y="374" font-weight="700">18</text>
+          <!-- 2017-18 rev96.4 h28 y362 profit4.1 -->
+          <rect x="181" y="362" width="30" height="28" rx="2" fill="#a860b9"><title>2017–18 revenue ₹96.4 lakh</title></rect>
+          <rect x="215" y="389" width="30" height="1" fill="#0e7c6b"><title>2017–18 profit ₹4.1 lakh</title></rect>
+          <text x="196" y="351" font-weight="700">96</text>
+          <!-- 2018-19 rev214.7 h62 y328 profit18.2 h5 -->
+          <rect x="278" y="328" width="30" height="62" rx="2" fill="#a860b9"><title>2018–19 revenue ₹214.7 lakh</title></rect>
+          <rect x="312" y="385" width="30" height="5" fill="#0e7c6b"><title>2018–19 profit ₹18.2 lakh</title></rect>
+          <text x="293" y="317" font-weight="700">215</text>
+          <!-- 2019-20 rev198.3 h57 y333 loss22.6 h7 -->
+          <rect x="374" y="333" width="30" height="57" rx="2" fill="#a860b9"><title>2019–20 revenue ₹198.3 lakh</title></rect>
+          <rect x="408" y="390" width="30" height="7" fill="#b3261e"><title>2019–20 loss ₹22.6 lakh</title></rect>
+          <text x="389" y="322" font-weight="700">198</text>
+          <!-- 2020-21 gap -->
+          <rect x="471" y="120" width="64" height="270" fill="url(#gapHatch)" stroke="#c9c0c7" stroke-dasharray="5 4"><title>2020–21: no accounts filing in the data</title></rect>
+          <text x="503" y="245" fill="#5f6b76" font-weight="700">No</text>
+          <text x="503" y="264" fill="#5f6b76" font-weight="700">filing</text>
+          <!-- 2021-22 revised rev412.9 h120 y270 profit29.8 h9 -->
+          <rect x="568" y="270" width="30" height="120" rx="2" fill="#a860b9"><title>2021–22 revenue ₹412.9 lakh (revised filing)</title></rect>
+          <rect x="602" y="381" width="30" height="9" fill="#0e7c6b"><title>2021–22 profit ₹29.8 lakh (revised)</title></rect>
+          <text x="583" y="259" font-weight="700">413</text>
+          <!-- 2022-23 rev638 h185 y205 profit54 h16 -->
+          <rect x="664" y="205" width="30" height="185" rx="2" fill="#a860b9"><title>2022–23 revenue ₹638 lakh (filed as ₹6.38 crore)</title></rect>
+          <rect x="698" y="374" width="30" height="16" fill="#0e7c6b"><title>2022–23 profit ₹54 lakh (filed as ₹0.54 crore)</title></rect>
+          <text x="679" y="194" font-weight="700">638</text>
+          <!-- 2023-24 inferred rev891 h258 y132 profit77 h22 -->
+          <rect x="761" y="132" width="30" height="258" rx="2" fill="url(#hatch)" stroke="#7c3f8c"><title>2023–24 revenue inferred ₹891 lakh — filing says 8.91 lakh, unit likely meant crores</title></rect>
+          <rect x="795" y="368" width="30" height="22" fill="url(#hatchTeal)" stroke="#0e7c6b"><title>2023–24 profit inferred ₹77 lakh — filing says 0.77 lakh</title></rect>
+          <text x="776" y="121" font-weight="700">891*</text>
+          <!-- 2024-25 rev1124.6 h326 y64 profit102.3 h30 -->
+          <rect x="858" y="64" width="30" height="326" rx="2" fill="#a860b9"><title>2024–25 revenue ₹1,124.6 lakh</title></rect>
+          <rect x="892" y="360" width="30" height="30" fill="#0e7c6b"><title>2024–25 profit ₹102.3 lakh</title></rect>
+          <text x="873" y="53" font-weight="700">1,125</text>
+        </g>
+        <g font-size="14" fill="#393939" text-anchor="middle" font-weight="600">
+          <text x="116" y="420">2016–17</text><text x="213" y="420">2017–18</text>
+          <text x="310" y="420">2018–19</text><text x="406" y="420">2019–20</text>
+          <text x="503" y="420">2020–21</text><text x="600" y="420">2021–22</text>
+          <text x="696" y="420">2022–23</text><text x="793" y="420">2023–24*</text>
+          <text x="890" y="420">2024–25</text>
+        </g>
+        <text x="70" y="452" font-size="13" fill="#5f6b76">Revenue labels in ₹ lakh, rounded. Profit bars are small because margins are 4–9% — exact profit is in the table below.</text>
+      </svg>
+      <div class="callout" role="note">
+        <strong>* 2023–24, read carefully.</strong> The filing (S1239) says revenue <strong>8.91</strong> and profit <strong>0.77</strong>, unit <strong>lakhs</strong>. Taken literally that is ₹8.91 lakh — a 98.6% collapse from ₹638 lakh the year before, followed by a 126× jump to ₹1,124.6 lakh. That is not a believable business story; the unit was almost certainly meant to be <strong>crores</strong> (₹8.91 cr = ₹891 lakh, profit ₹77 lakh), which gives steady +39.7% then +26.2% growth. The chart uses the inferred crore values, hatched and starred. The as-filed values are kept in the table and problems section. Nothing was silently corrected.
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <caption>Exact figures behind the chart (₹ lakh)</caption>
+        <thead><tr><th>Year</th><th class="num">Revenue</th><th class="num">Profit / (loss)</th><th class="num">Margin</th><th class="num">Revenue change</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>2016–17</td><td class="num">18.4</td><td class="num">(3.1)</td><td class="num">−16.8%</td><td class="num">—</td><td>Filed in rupees, converted</td></tr>
+          <tr><td>2017–18</td><td class="num">96.4</td><td class="num">4.1</td><td class="num">4.3%</td><td class="num">+423.9%</td><td>As filed (lakhs)</td></tr>
+          <tr><td>2018–19</td><td class="num">214.7</td><td class="num">18.2</td><td class="num">8.5%</td><td class="num">+122.7%</td><td>Duplicate filing counted once</td></tr>
+          <tr><td>2019–20</td><td class="num">198.3</td><td class="num">(22.6)</td><td class="num">−11.4%</td><td class="num">−7.6%</td><td>As filed; filed late, 12 Jan 2021</td></tr>
+          <tr><td>2020–21</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="flag">No filing</span></td></tr>
+          <tr><td>2021–22</td><td class="num">412.9</td><td class="num">29.8</td><td class="num">7.2%</td><td class="num">+108.2% over 2 yrs</td><td>Revised filing (see problems)</td></tr>
+          <tr><td>2022–23</td><td class="num">638.0</td><td class="num">54.0</td><td class="num">8.5%</td><td class="num">+54.5%</td><td>Filed in crores, converted</td></tr>
+          <tr><td>2023–24*</td><td class="num">891.0*</td><td class="num">77.0*</td><td class="num">8.6%*</td><td class="num">+39.7%*</td><td><span class="flag">Inferred crores</span> As filed: 8.91 / 0.77 lakh</td></tr>
+          <tr><td>2024–25</td><td class="num">1,124.6</td><td class="num">102.3</td><td class="num">9.1%</td><td class="num">+26.2%*</td><td>As filed (lakhs)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Margin = profit ÷ revenue. Revenue change is year-on-year except 2021–22, where the missing 2020–21 makes it a two-year change. Changes touching 2023–24 use the inferred values and are starred.</p>
+  </section>
+
+  <section id="story" aria-labelledby="story-h">
+    <h2 id="story-h">The story, year by year</h2>
+    <p class="lede">One minute version: a tiny first year, two years of fast growth funded partly by new shares, a bad 2019–20, a year with no accounts at all, then four years of strong growth to over ₹11 crore — with margins settling around 8–9%.</p>
+    <ol class="timeline">
+      <li>
+        <span class="year">2016 — the start</span>
+        <p>Incorporated <strong>11 July 2016</strong> with <strong>₹1 lakh</strong> capital and two directors, Meera Joshi and Arvind Rao (S1001).</p>
+      </li>
+      <li class="bad">
+        <span class="year">2016–17</span> · <span class="figures">Revenue ₹18.4 lakh · Loss ₹3.1 lakh</span> <span class="margin">(−16.8% margin)</span>
+        <p>A small, loss-making first year. The accounts were filed in plain rupees — the only year that does this — so they were converted to lakhs here. Two shareholders.</p>
+      </li>
+      <li>
+        <span class="year">2017–18</span> · <span class="figures">Revenue ₹96.4 lakh · Profit ₹4.1 lakh</span> <span class="margin">(4.3%)</span> <span class="delta up">Revenue +423.9%</span>
+        <p>Revenue more than quintuples and the company turns profitable, though margins are still thin. Still two shareholders.</p>
+      </li>
+      <li>
+        <span class="year">Feb 2019 — new money in</span>
+        <p>On <strong>15 February 2019</strong> the company allotted <strong>15,000 shares and raised ₹45 lakh</strong> (S1077) — ₹300 per share. That is real fuel for growth, and it lands just before the strongest year so far.</p>
+      </li>
+      <li>
+        <span class="year">2018–19</span> · <span class="figures">Revenue ₹214.7 lakh · Profit ₹18.2 lakh</span> <span class="margin">(8.5%)</span> <span class="delta up">Revenue +122.7%</span>
+        <p>Revenue doubles again past ₹2 crore and margin jumps to 8.5%. Careful: this filing appears <strong>twice</strong> in the data (same ID S1081, same figures, two date formats). It is counted once — counting it twice would invent a phantom year.</p>
+      </li>
+      <li class="warn">
+        <span class="year">2019–20 — the dip, and a loan puzzle</span> · <span class="figures">Revenue ₹198.3 lakh · Loss ₹22.6 lakh</span> <span class="margin">(−11.4%)</span> <span class="delta down">Revenue −7.6%</span>
+        <p>Revenue slips and the company swings to its biggest loss. Accounts were filed late, on 12 January 2021. Separately, a <strong>₹1.2 crore loan from Sample Bank</strong> was registered on 20 January 2020 (S1102) — but a “loan repaid” filing for the same lender and amount is dated <strong>30 June 2019, before the loan was registered</strong> (S1190). That order is impossible, so this page does <strong>not</strong> claim the loan was repaid in 2019. It needs checking against the underlying charge documents.</p>
+      </li>
+      <li>
+        <span class="year">Dec 2020 — board change</span>
+        <p>On <strong>2 December 2020</strong>, founding director <strong>Arvind Rao left</strong> and <strong>Farah Khan joined</strong> the same day (S1130, S1131). Meera Joshi remains from incorporation.</p>
+      </li>
+      <li class="gapli">
+        <span class="year">2020–21 — missing</span>
+        <p><strong>There are no accounts for this year in the data at all.</strong> No revenue, no profit, nothing to chart. The gap is shown as a gap. Any line drawn through it would be invented, so growth into 2021–22 is labelled a two-year change.</p>
+      </li>
+      <li>
+        <span class="year">2021–22</span> · <span class="figures">Revenue ₹412.9 lakh · Profit ₹29.8 lakh</span> <span class="margin">(7.2%)</span> <span class="delta up">Revenue +108.2% over 2 years</span>
+        <p>Back above ₹4 crore and profitable again. These are the <strong>revised</strong> figures filed 15 December 2022 (S1171). The original filing said <s>₹402.9 lakh revenue, ₹31.5 lakh profit</s> — revision raised revenue by ₹10 lakh but cut profit by ₹1.7 lakh. The revised set is used as the headline; the original is shown struck through in the problems section, not hidden.</p>
+      </li>
+      <li>
+        <span class="year">2022–23</span> · <span class="figures">Revenue ₹638 lakh (₹6.38 cr) · Profit ₹54 lakh</span> <span class="margin">(8.5%)</span> <span class="delta up">Revenue +54.5%</span>
+        <p>Growth accelerates and margin recovers to 8.5%. This year was filed in <strong>crores</strong>, converted here. The annual return now shows <strong>5 shareholders</strong>, up from 2 in 2016–18 — the data does not say when the other three joined, so no date is claimed.</p>
+      </li>
+      <li class="warn">
+        <span class="year">2023–24 — probably ₹891 lakh, filed as 8.91</span> · <span class="figures">Inferred revenue ₹891 lakh · Profit ₹77 lakh</span> <span class="margin">(8.6%)</span> <span class="delta up">Revenue +39.7%*</span>
+        <p>The filing labels 8.91 as <em>lakhs</em>. As filed, revenue collapses 98.6% and then jumps 126× the next year — far more likely a unit error for crores. Inferred values are used in the chart, hatched and starred, with as-filed values preserved everywhere. A reader who trusts only the literal filing can still see exactly what it says.</p>
+      </li>
+      <li>
+        <span class="year">2024–25 — the biggest year</span> · <span class="figures">Revenue ₹1,124.6 lakh (₹11.25 cr) · Profit ₹102.3 lakh</span> <span class="margin">(9.1%)</span> <span class="delta up">Revenue +26.2%*</span>
+        <p>Revenue crosses ₹11 crore, profit crosses ₹1 crore, and margin reaches its best level, 9.1%. Growth is slower than the early years in percentage terms, but on a much larger base — this single year's revenue increase (about ₹234 lakh on inferred 2023–24) is larger than the company's entire 2018–19 revenue.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="problems" aria-labelledby="problems-h">
+    <h2 id="problems-h">Problems hidden in the data</h2>
+    <p class="lede">Filings are messy in real life. Here is every problem found in this set, what it would do to the story if handled carelessly, and exactly how this page handled it.</p>
+    <div class="problems">
+      <article class="problem">
+        <h3>1. Mixed units — rupees, lakhs, crores</h3>
+        <p>2016–17 is in rupees (₹18,40,000), most years in lakhs, 2022–23 in crores (₹6.38 cr). Comparing raw numbers would make 2016–17 look like the biggest year ever.</p>
+        <p class="handled"><strong>Handled:</strong> everything normalised to ₹ lakh, conversions shown in the filings table.</p>
+      </article>
+      <article class="problem">
+        <h3>2. A duplicated filing (S1081)</h3>
+        <p>2018–19 accounts appear twice: same ID, same ₹214.7L / ₹18.2L, filed “29/10/2019” and “2019-10-29” — the same date in two formats.</p>
+        <p class="handled"><strong>Handled:</strong> counted once. Both rows stay visible in the filings table, flagged as duplicates.</p>
+      </article>
+      <article class="problem">
+        <h3>3. A loan repaid before it existed</h3>
+        <p>“Loan repaid” ₹1.2 cr to Sample Bank is filed 30 Jun 2019 (S1190); the loan itself was registered 20 Jan 2020 (S1102). A repayment cannot precede registration of the same loan.</p>
+        <p class="handled"><strong>Handled:</strong> both filings shown with a warning; no claim the loan was repaid, and nothing netted off. Needs verification against source documents — a date or ID is likely wrong somewhere.</p>
+      </article>
+      <article class="problem">
+        <h3>4. A whole year missing (2020–21)</h3>
+        <p>No accounts filing exists for 2020–21. Interpolating would invent a year of trading, right after a loss-making year and a board change — exactly when the truth matters most.</p>
+        <p class="handled"><strong>Handled:</strong> explicit gap in chart and timeline; 2021–22 growth labelled “over 2 years”, never as one-year growth.</p>
+      </article>
+      <article class="problem">
+        <h3>5. Revised accounts (2021–22)</h3>
+        <p>Original (S1166): ₹402.9L revenue, ₹31.5L profit. Revised (S1171, 15 Dec 2022): ₹412.9L, ₹29.8L. Revenue up ₹10L, profit down ₹1.7L, margin 7.8% → 7.2%.</p>
+        <p class="handled"><strong>Handled:</strong> revised figures are the headline everywhere; originals shown as <s>₹402.9L / ₹31.5L</s> here and flagged in the table.</p>
+      </article>
+      <article class="problem">
+        <h3>6. 2023–24 unit almost certainly wrong</h3>
+        <p>Filed as 8.91 <em>lakhs</em> between ₹638L and ₹1,124.6L years: a 98.6% collapse then 126× rebound, while profit margin (8.6%) stays perfectly in line — the classic fingerprint of a mislabelled unit, meant as crores.</p>
+        <p class="handled"><strong>Handled:</strong> both versions shown. Chart uses inferred ₹891L / ₹77L, hatched + starred + explained. As-filed 8.91 / 0.77 lakh preserved in tables. Never silently corrected.</p>
+      </article>
+      <article class="problem">
+        <h3>7. Shareholders jump with no date</h3>
+        <p>Annual returns show 2 shareholders (2016–17, 2017–18), then 5 (2022–23). No filing in the set dates the change, and the 2019 share allotment does not name allottees.</p>
+        <p class="handled"><strong>Handled:</strong> reported as “5 by 2022–23, up from 2” with no invented date or names. Late filing of 2019–20 accounts (12 Jan 2021) is likewise flagged, not smoothed over.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="filings" aria-labelledby="filings-h">
+    <h2 id="filings-h">All filings, as received</h2>
+    <p class="lede">Every record in the data file, in date order, with normalised values and flags. Nothing removed — duplicates and the impossible loan dates included.</p>
+    <div class="tablewrap">
+      <table>
+        <caption>19 filing records · Tarangini Packaging Private Limited (made-up data)</caption>
+        <thead><tr><th>ID</th><th>Form</th><th>Filed</th><th>Year</th><th>As filed</th><th class="num">Normalised (₹ lakh)</th><th>Flag</th></tr></thead>
+        <tbody>
+          <tr><td>S1001</td><td>Incorporation</td><td>11 Jul 2016</td><td>—</td><td>Capital ₹1,00,000; Meera Joshi, Arvind Rao</td><td class="num">Capital 1.0</td><td><span class="flag ok">Used</span></td></tr>
+          <tr><td>S1014</td><td>Accounts</td><td>28 Oct 2017</td><td>2016–17</td><td>Rev ₹18,40,000; profit −₹3,10,000 (rupees)</td><td class="num">18.4 / −3.1</td><td><span class="flag info">Unit converted</span></td></tr>
+          <tr><td>S1015</td><td>Annual return</td><td>26 Nov 2017</td><td>2016–17</td><td>2 shareholders</td><td class="num">—</td><td><span class="flag ok">Used</span></td></tr>
+          <tr><td>S1042</td><td>Accounts</td><td>30 Oct 2018</td><td>2017–18</td><td>Rev 96.4; profit 4.1 (lakhs)</td><td class="num">96.4 / 4.1</td><td><span class="flag ok">Used</span></td></tr>
+          <tr><td>S1043</td><td>Annual return</td><td>29 Nov 2018</td><td>2017–18</td><td>2 shareholders</td><td class="num">—</td><td><span class="flag ok">Used</span></td></tr>
+          <tr><td>S1077</td><td>Share allotment</td><td>15 Feb 2019</td><td>—</td><td>15,000 shares; raised ₹45,00,000</td><td class="num">Raised 45.0</td><td><span class="flag ok">Used</span></td></tr>
+          <tr><td>S1081</td><td>Accounts</td><td>29/10/2019</td><td>2018–19</td><td>Rev 214.7; profit 18.2 (lakhs)</td><td class="num">214.7 / 18.2</td><td><span class="flag">Duplicate — counted once</span></td></tr>
+          <tr><td>S1081</td><td>Accounts</td><td>2019-10-29</td><td>2018–19</td><td>Rev 214.7; profit 18.2 (lakhs)</td><td class="num">214.7 / 18.2</td><td><span class="flag">Duplicate — counted once</span></td></tr>
+          <tr><td>S1190</td><td>Loan repaid</td><td>30 Jun 2019</td><td>—</td><td>Sample Bank ₹1,20,00,000</td><td class="num">120.0</td><td><span class="flag">Before loan registered ⚠</span></td></tr>
+          <tr><td>S1102</td><td>Loan registered</td><td>20 Jan 2020</td><td>—</td><td>Sample Bank ₹1,20,00,000</td><td class="num">120.0</td><td><span class="flag">Chronology unresolved ⚠</span></td></tr>
+          <tr><td>S1130</td><td>Director left</td><td>2 Dec 2020</td><td>—</td><td>Arvind Rao</td><td class="num">—</td><td><span class="flag ok">Used</span></td></tr>
+          <tr><td>S1131</td><td>Director joined</td><td>2 Dec 2020</td><td>—</td><td>Farah Khan</td><td class="num">—</td><td><span class="flag ok">Used</span></td></tr>
+          <tr><td>S1129</td><td>Accounts</td><td>12 Jan 2021</td><td>2019–20</td><td>Rev 198.3; profit −22.6 (lakhs)</td><td class="num">198.3 / −22.6</td><td><span class="flag">Filed late</span></td></tr>
+          <tr><td>—</td><td>Accounts</td><td>—</td><td>2020–21</td><td>Not in data</td><td class="num">—</td><td><span class="flag">Missing year</span></td></tr>
+          <tr><td>S1166</td><td>Accounts</td><td>27 Oct 2022</td><td>2021–22</td><td>Rev 402.9; profit 31.5 (lakhs)</td><td class="num"><s>402.9 / 31.5</s></td><td><span class="flag">Superseded by revision</span></td></tr>
+          <tr><td>S1171</td><td>Accounts (Revised)</td><td>15 Dec 2022</td><td>2021–22</td><td>Rev 412.9; profit 29.8 (lakhs)</td><td class="num">412.9 / 29.8</td><td><span class="flag ok">Headline figures</span></td></tr>
+          <tr><td>S1204</td><td>Accounts</td><td>29 Oct 2023</td><td>2022–23</td><td>Rev 6.38; profit 0.54 (crores)</td><td class="num">638.0 / 54.0</td><td><span class="flag info">Unit converted</span></td></tr>
+          <tr><td>S1205</td><td>Annual return</td><td>28 Nov 2023</td><td>2022–23</td><td>5 shareholders</td><td class="num">—</td><td><span class="flag">Change date unknown</span></td></tr>
+          <tr><td>S1239</td><td>Accounts</td><td>30 Oct 2024</td><td>2023–24</td><td>Rev 8.91; profit 0.77 (labelled lakhs)</td><td class="num">8.91 / 0.77 as filed; 891 / 77 inferred*</td><td><span class="flag">Unit likely wrong ⚠</span></td></tr>
+          <tr><td>S1266</td><td>Accounts</td><td>30 Oct 2025</td><td>2024–25</td><td>Rev 1,124.6; profit 102.3 (lakhs)</td><td class="num">1,124.6 / 102.3</td><td><span class="flag ok">Used</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="method-h">
+    <h2 id="method-h">How this page was made</h2>
+    <div class="card">
+      <p style="margin-top:0">Source data is the supplied <code>filings.json</code> (19 records), kept unchanged in the project repository under <code>data/</code>. All values were recomputed from that file: unit conversion to ₹ lakh (₹1 lakh = ₹1,00,000; ₹1 crore = ₹100 lakh), margins as profit ÷ revenue, and growth only between comparable consecutive years — with the missing 2020–21 and inferred 2023–24 explicitly labelled wherever they affect a number.</p>
+      <p style="margin-bottom:0">Design choices: one page, no instructions needed; the one-minute story first, evidence after; problems given their own section rather than footnotes, because for a CA, lawyer or business owner the reliability of the numbers <em>is</em> the story. Built as a single static page with no external dependencies, so it loads fast and works the same on a phone as on a laptop.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Tarangini Packaging Private Limited is a made-up company and every figure on this page is made up</strong>, as stated in the source data. Prepared by Vivek Gowda as a FileSure AI Builder take-home project, “A company's story”. Inferred figures are marked with * throughout.</p>
+  </div>
+</footer>
+</body>
+</html>
